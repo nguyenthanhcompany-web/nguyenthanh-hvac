@@ -1,276 +1,485 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nguyên Thành HVAC | Thiết Bị Tự Động Hóa, Mạch Điều Khiển & Đồ Gá (Jig)</title>
+  <title>NGUYÊN THÀNH HVAC | Thiết Bị Tự Động Hóa, Mạch Điều Khiển &amp; Đồ Gá (Jig)</title>
   <meta name="description" content="CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ NGUYÊN THÀNH HVAC - Chuyên cung cấp thiết bị tự động hóa công nghiệp, mạch điều khiển, đồ gá (Jig) và vật tư sản xuất." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
           colors: {
             brand: {
               blue: '#1E5AA8',
-              dark: '#143D73',
+              lightBlue: '#3B82C4',
+              darkBlue: '#0F3B75',
               red: '#DC2626',
-              light: '#F0F6FC'
+              darkRed: '#B91C1C',
+              dark: '#0F172A',
+              light: '#F8FAFC'
             }
           }
         }
       }
-    }
+    };
   </script>
   <style>
-    html { scroll-behavior: smooth; }
-    .product-card:hover .product-img-wrap { transform: scale(1.03); }
-    .product-img-wrap { transition: transform 0.25s ease; }
+    .product-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(30, 90, 168, 0.12), 0 8px 10px -6px rgba(30, 90, 168, 0.08);
+    }
+    .tab-btn.active {
+      background-color: #1E5AA8;
+      color: #ffffff;
+      border-color: #1E5AA8;
+      box-shadow: 0 4px 12px rgba(30, 90, 168, 0.25);
+    }
+    .tech-grid-bg {
+      background-color: #0F172A;
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(59, 130, 196, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(220, 38, 38, 0.12) 0%, transparent 40%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-animate { animation: modalIn 0.2s ease-out forwards; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+<body class="bg-brand-light text-slate-800 font-sans antialiased selection:bg-brand-blue selection:text-white">
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="#top" class="flex items-center gap-3">
-        <div class="h-12 flex items-center justify-center">
-          <img src="./images/logo.png" alt="Nguyên Thành HVAC" class="h-11 w-auto object-contain"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div style="display:none" class="w-11 h-11 rounded-lg bg-brand-light items-center justify-center border border-blue-100">
-            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M22 50C12 42 12 28 24 14C22 24 27 28 27 36C27 42 25 46 22 50Z" fill="#DC2626"/>
-              <path d="M32 54C20 46 20 26 36 8C34 22 44 26 44 38C44 47 38 52 32 54Z" fill="#1E5AA8"/>
-              <path d="M40 50C49 43 52 30 43 20C45 29 41 34 39 40C38 44 39 47 40 50Z" fill="#3B82F6"/>
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#trang-chu" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 flex items-center justify-center rounded-xl bg-slate-50 border border-slate-100 group-hover:border-brand-lightBlue/40 transition-colors overflow-hidden">
+            <img src="./images/logo.png" alt="Nguyên Thành HVAC" class="w-10 h-10 object-contain"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <svg style="display:none" viewBox="0 0 64 64" class="w-10 h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 52C11 45 11 33 19 23C23 18 26 12 24 7C29 12 31 20 26 28C22 34 19 42 23 52C21 52.5 19.5 52.5 18 52Z" fill="#DC2626"/>
+              <path d="M27 56C17 50 18 35 28 24C34 17 36 10 33 5C42 11 45 23 36 35C31 41 29 48 33 55C31 56 29 56.5 27 56Z" fill="#1E5AA8"/>
+              <path d="M34 50C38 45 45 38 42 27C47 32 50 41 43 49C39.5 53 34 54 29 53C31 52 32.5 51 34 50Z" fill="#3B82C4"/>
+              <path d="M46 21C52 28 53 39 45 47C48 40 48 32 43 26C44.5 24 45.5 22.5 46 21Z" fill="#DC2626"/>
             </svg>
           </div>
-        </div>
-        <div class="leading-tight">
-          <div class="font-extrabold text-lg tracking-tight text-brand-dark">NGUYÊN THÀNH <span class="text-brand-red">HVAC</span></div>
-          <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Tự động hóa & Vật tư công nghiệp</div>
-        </div>
-      </a>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
-        <a href="#top" class="hover:text-brand-blue transition">Trang chủ</a>
-        <a href="#gioi-thieu" class="hover:text-brand-blue transition">Giới thiệu</a>
-        <a href="#san-pham" class="hover:text-brand-blue transition">Sản phẩm</a>
-        <a href="#lien-he" class="hover:text-brand-blue transition">Liên hệ</a>
-        <a href="tel:0944355335" class="bg-brand-red hover:bg-red-700 text-white px-4 py-2.5 rounded-lg shadow-sm transition flex items-center gap-2">
-          <span>📞</span> 0944 355 335
+          <div class="leading-tight">
+            <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-slate-600 italic">NGUYÊN THÀNH</span>
+            <span class="block text-base sm:text-lg font-black tracking-widest text-brand-red -mt-1">HVAC</span>
+          </div>
         </a>
-      </nav>
 
-      <!-- Mobile Call -->
-      <a href="tel:0944355335" class="md:hidden bg-brand-red text-white text-xs font-bold px-3 py-2 rounded-lg">
-        Gọi 0944 355 335
-      </a>
+        <nav class="hidden md:flex items-center gap-7">
+          <a href="#trang-chu" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Trang chủ</a>
+          <a href="#gioi-thieu" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Giới thiệu</a>
+          <a href="#san-pham" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Sản phẩm</a>
+          <a href="#dich-vu" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Dịch vụ</a>
+          <a href="#lien-he" class="px-5 py-2.5 rounded-xl bg-brand-red hover:bg-brand-darkRed text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all">
+            Liên hệ báo giá
+          </a>
+        </nav>
+
+        <button id="mobile-menu-btn" aria-label="Mở menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg">
+      <div class="px-4 py-4 space-y-2">
+        <a href="#trang-chu" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Trang chủ</a>
+        <a href="#gioi-thieu" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Giới thiệu</a>
+        <a href="#san-pham" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Sản phẩm</a>
+        <a href="#dich-vu" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-slate-50">Dịch vụ</a>
+        <a href="#lien-he" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-center bg-brand-red text-white">Liên hệ báo giá</a>
+      </div>
     </div>
   </header>
 
   <!-- HERO -->
-  <section id="top" class="relative bg-gradient-to-br from-brand-dark via-brand-blue to-blue-700 text-white overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 relative z-10">
-      <div class="max-w-3xl">
-        <span class="inline-block bg-white/15 border border-white/20 text-blue-50 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5">
-          CÔNG TY TNHH TM & DV NGUYÊN THÀNH HVAC • MSDN: 0110515001
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-5">
-          Thiết Bị Tự Động Hóa, Mạch Điều Khiển & Đồ Gá (Jig) Công Nghiệp
-        </h1>
-        <p class="text-blue-100 text-base sm:text-lg leading-relaxed mb-8">
-          Chuyên cung cấp thiết bị tự động hóa nhà máy, gia công & thiết kế mạch điều khiển theo yêu cầu, đồ gá (Jig) sản xuất và vật tư công nghiệp chất lượng cao tại Hà Nội và toàn quốc.
-        </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="#san-pham" class="bg-brand-red hover:bg-red-700 text-white font-bold px-6 py-3.5 rounded-lg shadow-lg transition">
-            Xem danh mục sản phẩm
-          </a>
-          <a href="#lien-he" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-lg transition">
-            Yêu cầu báo giá
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GIỚI THIỆU / THẾ MẠNH -->
-  <section id="gioi-thieu" class="py-16 bg-white border-b border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-4 gap-6">
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-2xl mb-3">⚙️</div>
-          <h3 class="font-bold text-slate-900 mb-1.5">Thiết Bị Tự Động Hóa</h3>
-          <p class="text-sm text-slate-600">Cung cấp giải pháp, bảng LED hiển thị mã hàng, cảm biến và thiết bị điều khiển dây chuyền.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-2xl mb-3">🔌</div>
-          <h3 class="font-bold text-slate-900 mb-1.5">Mạch Điều Khiển</h3>
-          <p class="text-sm text-slate-600">Bộ điều khiển gắn thanh DIN, hộp điều khiển công nghiệp, nguồn AC/DC và board mạch chuyên dụng.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-2xl mb-3">🛠️</div>
-          <h3 class="font-bold text-slate-900 mb-1.5">Đồ Gá (Jig) & Gia Công</h3>
-          <p class="text-sm text-slate-600">Chế tạo đồ gá (Jig), bạc dẫn hướng, phụ kiện nhựa kỹ thuật và chi tiết cơ khí chính xác.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <div class="text-2xl mb-3">📦</div>
-          <h3 class="font-bold text-slate-900 mb-1.5">Vật Tư Sản Xuất</h3>
-          <p class="text-sm text-slate-600">Đáp ứng nhanh đơn hàng vật tư nhà máy, đầy đủ hóa đơn chứng từ pháp nhân minh bạch.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DANH MỤC SẢN PHẨM -->
-  <section id="san-pham" class="py-16 lg:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-brand-blue font-bold text-xs uppercase tracking-wider">Danh mục sản phẩm</span>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-1 mb-3">Sản Phẩm Tiêu Biểu</h2>
-        <p class="text-slate-600 text-sm">Lựa chọn nhanh theo nhóm sản phẩm. Bấm vào từng sản phẩm để xem thông số hoặc yêu cầu báo giá.</p>
-      </div>
-
-      <!-- Filter Tabs -->
-      <div id="filter-tabs" class="flex flex-wrap justify-center gap-2 mb-10">
-        <button data-cat="all" class="filter-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-brand-blue text-white transition">Tất cả (9)</button>
-        <button data-cat="mach" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Mạch & Bộ điều khiển</button>
-        <button data-cat="tudonghoa" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Thiết bị tự động hóa</button>
-        <button data-cat="jig" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Đồ gá (Jig) & Vật tư</button>
-      </div>
-
-      <!-- Product Grid -->
-      <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- LIÊN HỆ & THÔNG TIN PHÁP LÝ -->
-  <section id="lien-he" class="py-16 lg:py-20 bg-white border-t border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-10 items-start">
-        <!-- Info Card -->
-        <div>
-          <span class="text-brand-blue font-bold text-xs uppercase tracking-wider">Liên hệ doanh nghiệp</span>
-          <h2 class="text-3xl font-extrabold text-slate-900 mt-1 mb-6">Thông Tin Công Ty</h2>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4 text-sm">
-            <div>
-              <div class="text-xs font-bold uppercase text-slate-500">Tên công ty (Tiếng Việt)</div>
-              <div class="font-bold text-slate-900 text-base mt-0.5">CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ NGUYÊN THÀNH HVAC</div>
-            </div>
-            <div>
-              <div class="text-xs font-bold uppercase text-slate-500">Tên công ty (Tiếng nước ngoài)</div>
-              <div class="font-semibold text-slate-700 mt-0.5">HVAC NGUYEN THANH TRADING AND SERVICE COMPANY LIMITE</div>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
-              <div>
-                <div class="text-xs font-bold uppercase text-slate-500">Mã số doanh nghiệp</div>
-                <div class="font-bold text-brand-blue mt-0.5">0110515001</div>
-              </div>
-              <div>
-                <div class="text-xs font-bold uppercase text-slate-500">Ngày đăng ký</div>
-                <div class="text-slate-700 mt-0.5">20/10/2023 (Thay đổi lần 2: 03/09/2025)</div>
-              </div>
-            </div>
-            <div class="pt-2 border-t border-slate-200">
-              <div class="text-xs font-bold uppercase text-slate-500">Địa chỉ trụ sở chính</div>
-              <div class="text-slate-800 font-medium mt-0.5">Số nhà 9, ngõ 281 đường Trương Định, Phường Tương Mai, Thành phố Hà Nội, Việt Nam</div>
-            </div>
-            <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
-              <div>
-                <div class="text-xs font-bold uppercase text-slate-500">Điện thoại / Zalo</div>
-                <a href="tel:0944355335" class="font-bold text-brand-red text-base hover:underline">0944 355 335</a>
-              </div>
-              <div>
-                <div class="text-xs font-bold uppercase text-slate-500">Email</div>
-                <a href="mailto:nguyenthanhcompany2023@gmail.com" class="font-semibold text-brand-blue hover:underline break-all">nguyenthanhcompany2023@gmail.com</a>
-              </div>
-            </div>
+  <section id="trang-chu" class="tech-grid-bg pt-32 pb-20 lg:pt-40 lg:pb-28 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium text-sky-200 mb-6">
+            <span class="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
+            Công ty TNHH TM &amp; DV Nguyên Thành HVAC • MSDN: 0110515001
           </div>
-
-          <div class="mt-6 p-5 rounded-xl bg-blue-50 border border-blue-100 text-sm text-slate-700">
-            <b class="text-brand-dark">Cam kết:</b> Hỗ trợ tư vấn kỹ thuật, báo giá nhanh và giao hàng trên toàn quốc.
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+            Giải Pháp <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-blue-300">Tự Động Hóa</span> &amp; Thiết Bị Công Nghiệp Toàn Diện
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Chuyên cung cấp thiết bị tự động hóa, thiết kế mạch điều khiển theo yêu cầu, gia công đồ gá (Jig) chính xác và vật tư phục vụ sản xuất công nghiệp.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="#san-pham" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-brand-blue hover:bg-brand-lightBlue text-white font-semibold shadow-lg transition-all text-center">
+              Xem Sản Phẩm
+            </a>
+            <a href="#lien-he" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold transition-all text-center">
+              Liên Hệ Báo Giá
+            </a>
           </div>
         </div>
 
-        <!-- Quote Form -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
-          <h3 class="text-xl font-bold text-slate-900 mb-2">Gửi Yêu Cầu Báo Giá</h3>
-          <p class="text-sm text-slate-600 mb-6">Điền thông tin sản phẩm cần tư vấn, hệ thống sẽ mở email gửi trực tiếp tới <b>nguyenthanhcompany2023@gmail.com</b>.</p>
+        <div class="lg:col-span-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-2xl font-bold text-white">Mạch &amp; PLC</div>
+              <div class="text-sm text-slate-400 mt-1">Thiết kế theo yêu cầu nhà máy</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-2xl font-bold text-white">Đồ Gá (Jig)</div>
+              <div class="text-sm text-slate-400 mt-1">Gia công CNC &amp; in 3D kỹ thuật</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-2xl font-bold text-white">100%</div>
+              <div class="text-sm text-slate-400 mt-1">Kiểm định kỹ thuật trước khi giao</div>
+            </div>
+            <div class="p-6 rounded-2xl bg-white/5 border border-white/10">
+              <div class="text-2xl font-bold text-white">24/7</div>
+              <div class="text-sm text-slate-400 mt-1">Hỗ trợ lắp đặt &amp; bảo trì tận nơi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <form id="quote-form" class="space-y-4">
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Họ tên / Công ty *</label>
-                <input type="text" id="q-name" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" placeholder="VD: Anh Minh - Công ty ABC" />
+  <!-- GIỚI THIỆU -->
+  <section id="gioi-thieu" class="py-16 lg:py-20 bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5">
+          <div class="text-sm font-bold uppercase tracking-wider text-brand-red mb-2">Về Chúng Tôi</div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark leading-snug">
+            Đối tác tin cậy trong lĩnh vực Tự Động Hóa &amp; Vật Tư Công Nghiệp
+          </h2>
+        </div>
+        <div class="lg:col-span-7 text-slate-600 leading-relaxed space-y-4">
+          <p>
+            <strong class="text-brand-dark">CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ NGUYÊN THÀNH HVAC</strong> hoạt động chuyên sâu trong lĩnh vực cung cấp thiết bị tự động hóa công nghiệp, thiết kế và lắp ráp các mạch điều khiển chuyên dụng, gia công đồ gá (Jig) và cung ứng vật tư phục vụ dây chuyền sản xuất.
+          </p>
+          <p>
+            Với đội ngũ kỹ thuật viên giàu kinh nghiệm thực chiến tại các nhà máy, chúng tôi cam kết mang đến những sản phẩm ổn định, chính xác, tối ưu chi phí và hỗ trợ kỹ thuật nhanh chóng.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SẢN PHẨM -->
+  <section id="san-pham" class="py-20 bg-brand-light">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-sm font-bold uppercase tracking-wider text-brand-blue">Danh Mục Sản Phẩm</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2 mb-4">Thiết Bị &amp; Giải Pháp Tiêu Biểu</h2>
+        <p class="text-slate-600">Đa dạng thiết bị tự động hóa, mạch điều khiển, đồ gá Jig và vật tư nguồn chất lượng cao.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" id="category-tabs">
+        <button data-category="all" class="tab-btn active px-5 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-200 text-sm font-semibold transition-all">Tất cả (9)</button>
+        <button data-category="mach-dieu-khien" class="tab-btn px-5 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-200 text-sm font-semibold transition-all">Mạch &amp; Bộ điều khiển</button>
+        <button data-category="tu-dong-hoa" class="tab-btn px-5 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-200 text-sm font-semibold transition-all">Thiết bị tự động hóa</button>
+        <button data-category="do-ga-jig" class="tab-btn px-5 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-200 text-sm font-semibold transition-all">Đồ gá (Jig)</button>
+        <button data-category="nguon-vat-tu" class="tab-btn px-5 py-2.5 rounded-xl bg-white text-slate-700 border border-slate-200 text-sm font-semibold transition-all">Nguồn &amp; Vật tư</button>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+    </div>
+  </section>
+
+  <!-- DỊCH VỤ -->
+  <section id="dich-vu" class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-sm font-bold uppercase tracking-wider text-brand-red">Năng Lực &amp; Dịch Vụ</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark mt-2 mb-4">Giải Pháp Kỹ Thuật Trọn Gói</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <h3 class="text-lg font-bold text-brand-dark mb-2.5">Thiết kế &amp; Lập trình mạch điều khiển</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Tư vấn, thiết kế PCB, đóng hộp gắn ray DIN và lập trình firmware (WiFi/RS485/USB) theo đúng bài toán sản xuất.</p>
+        </div>
+        <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <h3 class="text-lg font-bold text-brand-dark mb-2.5">Chế tạo Đồ gá (Jig) &amp; Bảng LED</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Gia công CNC/in 3D công nghiệp các chi tiết dẫn hướng, đồ gá kiểm tra và lắp ráp bảng LED ma trận hiển thị mã hàng.</p>
+        </div>
+        <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <h3 class="text-lg font-bold text-brand-dark mb-2.5">Cung cấp thiết bị &amp; Vật tư</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Phân phối bộ nguồn AC/DC công nghiệp, đầu đọc sinh trắc học ZKTeco, cầu đấu, cáp tín hiệu và vật tư nhà máy.</p>
+        </div>
+        <div class="p-7 rounded-2xl bg-slate-50 border border-slate-200/80">
+          <h3 class="text-lg font-bold text-brand-dark mb-2.5">Bảo hành &amp; Hỗ trợ tận nơi</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Hỗ trợ đấu nối, hướng dẫn vận hành và xử lý sự cố nhanh chóng giúp dây chuyền không bị gián đoạn.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIÊN HỆ & FORM BÁO GIÁ -->
+  <section id="lien-he" class="py-20 bg-slate-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-sm font-bold uppercase tracking-wider text-sky-400">Thông Tin Pháp Lý &amp; Liên Hệ</span>
+            <h2 class="text-3xl font-extrabold mt-2 mb-3">CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ NGUYÊN THÀNH HVAC</h2>
+            <p class="text-slate-400 text-sm">Tên tiếng nước ngoài: HVAC NGUYEN THANH TRADING AND SERVICE COMPANY LIMITE</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-3 text-sm">
+            <div><span class="text-slate-400">Mã số doanh nghiệp:</span> <strong class="text-white">0110515001</strong></div>
+            <div><span class="text-slate-400">Đăng ký lần đầu:</span> <span class="text-slate-200">20/10/2023 (Thay đổi lần 2: 03/09/2025)</span></div>
+            <div><span class="text-slate-400">Địa chỉ trụ sở:</span> <span class="text-slate-200">Số nhà 9, ngõ 281 đường Trương Định, Phường Tương Mai, Thành phố Hà Nội, Việt Nam</span></div>
+            <div><span class="text-slate-400">Điện thoại / Zalo:</span> <a href="tel:0944355335" class="font-bold text-red-400 hover:underline">0944 355 335</a></div>
+            <div><span class="text-slate-400">Email:</span> <a href="mailto:nguyenthanhcompany2023@gmail.com" class="font-semibold text-sky-300 hover:underline break-all">nguyenthanhcompany2023@gmail.com</a></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-3xl p-6 sm:p-10 text-slate-800 shadow-2xl">
+            <h3 class="text-2xl font-bold text-brand-dark mb-2">Gửi Yêu Cầu Báo Giá</h3>
+            <p class="text-sm text-slate-500 mb-6">Gửi trực tiếp qua ứng dụng email tới <strong>nguyenthanhcompany2023@gmail.com</strong>.</p>
+            <form id="quote-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="customer-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Họ và tên <span class="text-brand-red">*</span></label>
+                  <input type="text" id="customer-name" required placeholder="Nhập họ tên của bạn" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-blue text-sm" />
+                </div>
+                <div>
+                  <label for="customer-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Số điện thoại <span class="text-brand-red">*</span></label>
+                  <input type="tel" id="customer-phone" required placeholder="0944 355 335" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-blue text-sm" />
+                </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Số điện thoại *</label>
-                <input type="tel" id="q-phone" required class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" placeholder="09xx xxx xxx" />
+                <label for="customer-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email của bạn</label>
+                <input type="email" id="customer-email" placeholder="example@company.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-blue text-sm" />
               </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Sản phẩm quan tâm</label>
-              <input type="text" id="q-product" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" placeholder="VD: Bảng LED hiển thị mã hàng đang sản xuất" />
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Nội dung / Số lượng yêu cầu</label>
-              <textarea id="q-note" rows="3" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue" placeholder="Ghi chú thêm về thông số kỹ thuật, số lượng..."></textarea>
-            </div>
-            <button type="submit" class="w-full bg-brand-blue hover:bg-brand-dark text-white font-bold py-3 rounded-lg shadow transition">
-              Gửi yêu cầu báo giá qua Email
-            </button>
-          </form>
+              <div>
+                <label for="customer-message" class="block text-sm font-semibold text-slate-700 mb-1.5">Nội dung / Sản phẩm quan tâm <span class="text-brand-red">*</span></label>
+                <textarea id="customer-message" rows="4" required placeholder="Mô tả sản phẩm, số lượng hoặc yêu cầu kỹ thuật..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-blue text-sm resize-y"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-brand-red hover:bg-brand-darkRed text-white font-bold text-sm sm:text-base shadow-lg transition-all">
+                Gửi Yêu Cầu Báo Giá
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs">
-    <div class="max-w-7xl mx-auto px-4 space-y-1.5">
-      <div class="font-bold text-white text-sm">CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ NGUYÊN THÀNH HVAC</div>
-      <div>MSDN: 0110515001 • Số nhà 9, ngõ 281 đường Trương Định, Phường Tương Mai, TP. Hà Nội, Việt Nam</div>
-      <div>Điện thoại: <a href="tel:0944355335" class="text-slate-200 hover:underline">0944 355 335</a> • Email: <a href="mailto:nguyenthanhcompany2023@gmail.com" class="text-slate-200 hover:underline">nguyenthanhcompany2023@gmail.com</a></div>
-      <div class="pt-2 text-slate-500">© 2026 Nguyên Thành HVAC. All rights reserved.</div>
+  <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800/80 text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>© 2026 <strong class="text-white">CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ NGUYÊN THÀNH HVAC</strong> • MSDN: 0110515001</div>
+      <div class="flex items-center gap-6">
+        <a href="#trang-chu" class="hover:text-white">Trang chủ</a>
+        <a href="#san-pham" class="hover:text-white">Sản phẩm</a>
+        <a href="#lien-he" class="hover:text-white">Liên hệ</a>
+      </div>
     </div>
   </footer>
 
-  <!-- PRODUCT MODAL -->
-  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200">
-        <h3 id="modal-title" class="font-bold text-lg text-slate-900"></h3>
-        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
-      </div>
-      <div class="p-6">
-        <div id="modal-img" class="bg-slate-50 rounded-xl p-6 flex items-center justify-center mb-4 h-48 border border-slate-100"></div>
-        <div id="modal-cat" class="text-xs font-bold uppercase text-brand-blue mb-2"></div>
-        <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed mb-5"></p>
-        <div class="flex gap-3">
-          <button id="modal-quote-btn" class="flex-1 bg-brand-red hover:bg-red-700 text-white font-bold py-2.5 rounded-lg text-sm transition">Yêu cầu báo giá mẫu này</button>
-          <button onclick="closeModal()" class="px-5 py-2.5 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50">Đóng</button>
+  <!-- MODAL CHI TIẾT SẢN PHẨM -->
+  <div id="product-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div class="modal-animate bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative max-h-[90vh] flex flex-col">
+      <button id="close-modal-btn" aria-label="Đóng" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center shadow-sm">&times;</button>
+      <div class="overflow-y-auto">
+        <div id="modal-image-container" class="bg-slate-50 p-8 flex items-center justify-center border-b border-slate-100 h-64 sm:h-72"></div>
+        <div class="p-6 sm:p-8">
+          <span id="modal-category-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-brand-blue mb-3"></span>
+          <h3 id="modal-title" class="text-2xl font-extrabold text-brand-dark mb-3"></h3>
+          <p id="modal-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6"></p>
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 mb-6">
+            <h4 class="text-sm font-bold text-brand-dark uppercase tracking-wider mb-3">Thông số &amp; Đặc điểm nổi bật</h4>
+            <ul id="modal-specs" class="space-y-2 text-sm text-slate-700"></ul>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="modal-quote-btn" class="flex-1 py-3.5 px-6 rounded-xl bg-brand-red hover:bg-brand-darkRed text-white font-bold text-sm">Yêu cầu báo giá sản phẩm này</button>
+            <button id="modal-close-bottom" class="py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Đóng</button>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const products = [
-      { id: 1, name: "Bộ Nguồn Adapter AC/DC 24V - 2A", cat: "mach", catLabel: "Mạch & Bộ điều khiển", img: "./images/sp1.png", fallbackImg: "./images/sp1.jpg", desc: "Nguồn adapter công nghiệp chuyên cấp cho mạch điều khiển, bảng LED và thiết bị tự động hóa. Điện áp đầu vào 100-240VAC, đầu ra ổn định 24VDC - 2A, giắc cắm DC tiêu chuẩn." },
-      { id: 2, name: "Module Điều Khiển Mini Vỏ Đen", cat: "mach", catLabel: "Mạch & Bộ điều khiển", img: "./images/sp2.png", fallbackImg: "./images/sp2.jpg", desc: "Bộ điều khiển nhỏ gọn tích hợp cầu đấu domino xanh rời tiện lắp đặt, có đèn LED báo trạng thái và lỗ bắt vít cố định trên tủ điện hoặc khung máy." },
-      { id: 3, name: "Bạc Dẫn Hướng / Chi Tiết Nhựa Kỹ Thuật (Jig)", cat: "jig", catLabel: "Đồ gá (Jig) & Vật tư", img: "./images/sp3.png", fallbackImg: "./images/sp3.jpg", desc: "Chi tiết gá lắp và dẫn hướng gia công chính xác bằng nhựa kỹ thuật màu trắng chịu mài mòn, thiết kế 2 tai bắt vít chắc chắn cho dây chuyền sản xuất." },
-      { id: 4, name: "Hộp Điều Khiển Công Nghiệp Kèm Adapter 24V", cat: "mach", catLabel: "Mạch & Bộ điều khiển", img: "./images/sp4.png", fallbackImg: "./images/sp4.jpg", desc: "Trọn bộ hộp điều khiển vỏ nhựa ABS công nghiệp bền bỉ, tích hợp sẵn hàng domino đấu nối đa chân và nguồn AC/DC Model 2420 (24V-2A)." },
-      { id: 5, name: "Bộ Điều Khiển Hộp Xám Gắn Tường", cat: "mach", catLabel: "Mạch & Bộ điều khiển", img: "./images/sp5.png", fallbackImg: "./images/sp5.jpg", desc: "Thiết kế hộp kỹ thuật chống bụi có tai bắt vít 2 bên, ngõ ra domino xanh 8 chân dễ dàng đấu nối tín hiệu I/O trong nhà máy." },
-      { id: 6, name: "Module Điều Khiển Gắn Thanh DIN", cat: "mach", catLabel: "Mạch & Bộ điều khiển", img: "./images/sp6.png", fallbackImg: "./images/sp6.jpg", desc: "Thiết bị chuẩn công nghiệp gắn thanh ray tủ điện (DIN Rail), vỏ nhựa trắng có khe tản nhiệt thông minh và cổng kết nối/domino xanh gọn gàng." },
-      { id: 7, name: "Đầu Đọc Vân Tay Sinh Trắc Học ZKTeco", cat: "tudonghoa", catLabel: "Thiết bị tự động hóa", img: "./images/sp7.png", fallbackImg: "./images/sp7.jpg", desc: "Thiết bị nhận diện sinh trắc học chính hãng ZKTeco hỗ trợ tích hợp kiểm soát ra vào, phân quyền vận hành máy và hệ thống chấm công nhà xưởng." },
-      { id: 8, name: "Bảng LED Ma Trận 'Mã Hàng Đang Sản Xuất'", cat: "tudonghoa", catLabel: "Thiết bị tự động hóa", img: "./images/sp8.png", fallbackImg: "./images/sp8.jpg", desc: "Bảng hiển thị điện tử LED ma trận vỏ thép sơn tĩnh điện đen, kèm nguồn adapter và dây tín hiệu USB/RS485 kết nối máy tính cập nhật mã hàng tức thời." },
-      { id: 9, name: "Bộ Điều Khiển Không Dây Có Núm Chỉnh", cat: "mach", catLabel: "Mạch & Bộ điều khiển", img: "./images/sp9.png", fallbackImg: "./images/sp9.jpg", desc: "Mạch điều khiển đa năng tích hợp ăng-ten PCB không dây, cổng giao tiếp và chiết áp núm xoay điều chỉnh trực tiếp thông số vận hành." }
+    const productsData = [
+      {
+        id: 1,
+        name: "Bộ nguồn AC/DC Adapter 24V / 12V",
+        category: "nguon-vat-tu",
+        categoryLabel: "Nguồn & Vật tư",
+        imagePath: "./images/sp1.png",
+        fallbackImg: "./images/sp1.jpg",
+        shortDesc: "Nguồn xung công nghiệp jack DC chuẩn, dây dài chịu nhiệt, cấp nguồn ổn định cho mạch điều khiển.",
+        specs: [
+          "Điện áp ngõ ra: 24VDC / 12VDC ổn định",
+          "Thiết kế jack cắm DC chuẩn công nghiệp, đèn LED báo nguồn",
+          "Dây dẫn dài bọc PVC cách điện, chịu nhiệt tốt",
+          "Phù hợp cấp nguồn cho mạch điều khiển, cảm biến, bảng LED"
+        ],
+        svgFallback: `<svg viewBox="0 0 200 150" class="w-full h-full max-w-[200px]" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="42" y="25" width="44" height="72" rx="10" fill="#1E293B" stroke="#0F172A" stroke-width="2"/><rect x="48" y="32" width="32" height="36" rx="4" fill="#334155"/><circle cx="64" cy="84" r="3" fill="#22C55E"/><path d="M64 97 C64 118, 95 125, 115 110 C135 95, 120 55, 140 55 C155 55, 155 95, 130 112" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/><path d="M130 112 L145 100" stroke="#0F172A" stroke-width="4"/><rect x="142" y="90" width="18" height="9" rx="2" transform="rotate(-40 142 90)" fill="#334155"/><rect x="155" y="80" width="9" height="5" rx="1" transform="rotate(-40 155 80)" fill="#CBD5E1"/></svg>`
+      },
+      {
+        id: 2,
+        name: "Bộ điều khiển gắn ray DIN (Vỏ đen)",
+        category: "mach-dieu-khien",
+        categoryLabel: "Mạch & Bộ điều khiển",
+        imagePath: "./images/sp2.png",
+        fallbackImg: "./images/sp2.jpg",
+        shortDesc: "Thiết kế nhỏ gọn lắp tủ điện, cầu đấu xanh HT-508 chắc chắn, dễ đấu nối bảo trì.",
+        specs: [
+          "Kiểu lắp đặt: Ngàm cài thanh ray DIN tiêu chuẩn tủ điện",
+          "Vỏ nhựa kỹ thuật màu đen bền bỉ, có tai bắt vít phụ",
+          "Cầu đấu domino màu xanh HT-508 bắt vít chắc chắn",
+          "Tích hợp jack nguồn DC và đèn LED báo trạng thái hoạt động"
+        ],
+        svgFallback: `<svg viewBox="0 0 200 150" class="w-full h-full max-w-[200px]" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="58" y="16" width="84" height="114" rx="8" fill="#1E293B" stroke="#0F172A" stroke-width="2"/><rect x="70" y="34" width="60" height="62" rx="4" fill="#0F172A" stroke="#334155"/><circle cx="66" cy="24" r="3" fill="#475569"/><circle cx="134" cy="24" r="3" fill="#475569"/><circle cx="66" cy="118" r="3" fill="#475569"/><circle cx="134" cy="118" r="3" fill="#475569"/><rect x="78" y="102" width="16" height="22" rx="2" fill="#0F172A"/><circle cx="86" cy="112" r="4" fill="#334155"/><rect x="98" y="102" width="32" height="26" rx="2" fill="#65A30D"/><circle cx="105" cy="119" r="3" fill="#E2E8F0"/><circle cx="114" cy="119" r="3" fill="#E2E8F0"/><circle cx="123" cy="119" r="3" fill="#E2E8F0"/><rect x="96" y="128" width="22" height="7" rx="2" fill="#DC2626"/></svg>`
+      },
+      {
+        id: 3,
+        name: "Đồ gá / Bạc dẫn hướng nhựa kỹ thuật (Jig)",
+        category: "do-ga-jig",
+        categoryLabel: "Đồ gá (Jig)",
+        imagePath: "./images/sp3.png",
+        fallbackImg: "./images/sp3.jpg",
+        shortDesc: "Gia công chính xác CNC/in 3D công nghiệp theo bản vẽ, độ bền cơ học cao.",
+        specs: [
+          "Vật liệu: Nhựa kỹ thuật công nghiệp chịu mài mòn",
+          "Công nghệ chế tạo: Gia công CNC / In 3D độ chính xác cao",
+          "Thiết kế 2 tai bắt vít cố định chắc chắn vào khung máy/bàn thao tác",
+          "Nhận thiết kế và gia công tùy biến theo bản vẽ 2D/3D của khách hàng"
+        ],
+        svgFallback: `<svg viewBox="0 0 200 150" class="w-full h-full max-w-[200px]" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="28" y="64" width="144" height="44" rx="22" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/><circle cx="50" cy="86" r="8" fill="#475569"/><circle cx="150" cy="86" r="8" fill="#475569"/><circle cx="100" cy="72" r="38" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/><circle cx="100" cy="72" r="22" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/><circle cx="100" cy="75" r="14" fill="#475569"/></svg>`
+      },
+      {
+        id: 4,
+        name: "Tủ / Hộp điều khiển công nghiệp kèm nguồn 24V-2A",
+        category: "mach-dieu-khien",
+        categoryLabel: "Mạch & Bộ điều khiển",
+        imagePath: "./images/sp4.png",
+        fallbackImg: "./images/sp4.jpg",
+        shortDesc: "Hộp bảo vệ chuẩn công nghiệp, tích hợp cầu đấu tín hiệu và adapter AC/DC 24V 2A Model 2420.",
+        specs: [
+          "Hộp bảo vệ nhựa ABS màu xám công nghiệp có tai gắn tường/máy",
+          "Đi kèm Adapter AC/DC Model 2420 (Input: 100-240VAC, Output: 24V - 2A)",
+          "Có lỗ luồn cáp tín hiệu và dãy cầu đấu xanh tháo lắp tiện lợi",
+          "Tối ưu chống bụi, bảo vệ mạch điện tử bên trong hoạt động bền bỉ"
+        ],
+        svgFallback: `<svg viewBox="0 0 200 150" class="w-full h-full max-w-[200px]" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="38" width="118" height="78" rx="6" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/><rect x="26" y="44" width="106" height="54" rx="3" fill="#E2E8F0"/><ellipse cx="64" cy="107" rx="7" ry="4" fill="#475569"/><rect x="86" y="102" width="38" height="9" rx="1" fill="#16A34A"/><rect x="148" y="54" width="34" height="52" rx="4" fill="#1E293B"/><rect x="152" y="64" width="26" height="24" rx="2" fill="#334155"/><line x1="156" y1="70" x2="174" y2="70" stroke="#CBD5E1" stroke-width="2"/><line x1="156" y1="76" x2="170" y2="76" stroke="#94A3B8" stroke-width="1.5"/><rect x="158" y="42" width="4" height="12" fill="#475569"/><rect x="168" y="42" width="4" height="12" fill="#475569"/></svg>`
+      },
+      {
+        id: 5,
+        name: "Hộp mạch điều khiển 8 chân đa năng",
+        category: "mach-dieu-khien",
+        categoryLabel: "Mạch & Bộ điều khiển",
+        imagePath: "./images/sp5.png",
+        fallbackImg: "./images/sp5.jpg",
+        shortDesc: "Vỏ nhựa ABS chống bụi, cầu đấu 8 cực bắt vít chắc chắn, lắp đặt linh hoạt.",
+        specs: [
+          "Kích thước nhỏ gọn, mặt trước phẳng dễ dán nhãn/sơ đồ đấu nối",
+          "Trang bị cầu đấu domino xanh 8 cực (bắt vít chắc chắn)",
+          "4 góc bắt vít cố định nắp hộp kèm 2 tai treo khung máy",
+          "Thích hợp làm module mở rộng IO, relay hoặc mạch chuyển đổi tín hiệu"
+        ],
+        svgFallback: `<svg viewBox="0 0 200 150" class="w-full h-full max-w-[200px]" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="28" width="112" height="90" rx="8" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/><rect x="54" y="38" width="92" height="58" rx="4" fill="#F1F5F9" stroke="#CBD5E1"/><circle cx="52" cy="36" r="3.5" fill="#475569"/><circle cx="148" cy="36" r="3.5" fill="#475569"/><circle cx="52" cy="92" r="3.5" fill="#475569"/><circle cx="148" cy="92" r="3.5" fill="#475569"/><rect x="86" y="102" width="48" height="12" rx="1.5" fill="#16A34A"/><rect x="64" y="103" width="20" height="8" rx="1" fill="#334155"/></svg>`
+      },
+      {
+        id: 6,
+        name: "Bộ điều khiển trung tâm gắn ray DIN (Vỏ trắng)",
+        category: "mach-dieu-khien",
+        categoryLabel: "Mạch & Bộ điều khiển",
+        imagePath: "./images/sp6.png",
+        fallbackImg: "./images/sp6.jpg",
+        shortDesc: "Thiết kế khe tản nhiệt tối ưu, cổng giao tiếp tiêu chuẩn và cầu đấu 6 cực.",
+        specs: [
+          "Vỏ nhựa trắng thẩm mỹ chuẩn công nghiệp lắp tủ điện thanh ray DIN",
+          "Hệ thống khe thông gió tản nhiệt giúp mạch chạy ổn định 24/7",
+          "Cầu đấu domino 6 cực tháo rời + cổng giao tiếp micro USB tiện cấu hình",
+          "Phù hợp điều khiển tự động hóa HVAC và máy móc đóng gói"
+        ],
+        svgFallback: `<svg viewBox="0 0 200 150" class="w-full h-full max-w-[200px]" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="54" y="18" width="92" height="108" rx="8" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/><rect x="62" y="30" width="76" height="62" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/><line x1="66" y1="98" x2="134" y2="98" stroke="#475569" stroke-width="3" stroke-dasharray="4 4"/><rect x="78" y="108" width="16" height="10" rx="2" fill="#334155"/><rect x="98" y="108" width="32" height="18" rx="2" fill="#16A34A"/><circle cx="104" cy="119" r="2.5" fill="#E2E8F0"/><circle cx="114" cy="119" r="2.5" fill="#E2E8F0"/><circle cx="124" cy="119" r="2.5" fill="#E2E8F0"/></svg>`
+      },
+      {
+        id: 7,
+        name: "Đầu đọc vân tay sinh trắc học ZKTeco Bio4",
+        category: "tu-dong-hoa",
+        categoryLabel: "Thiết bị tự động hóa",
+        imagePath: "./images/sp7.png",
+        fallbackImg: "./images/sp7.jpg",
+        shortDesc: "Tích hợp kiểm soát ra vào, chấm công và phân quyền vận hành máy móc sản xuất.",
+        specs: [
+          "Thương hiệu chính hãng ZKTeco, dòng công nghệ sinh trắc học Bio4",
+          "Nhận diện vân tay tốc độ cao, chống giả mạo, độ chính xác vượt trội",
+          "Ứng dụng phân quyền vận hành máy sản xuất, kiểm soát cửa phòng sạch",
+          "Dễ dàng tích hợp với hệ thống phần mềm quản lý nhà máy"
+        ],
+        svgFallback: `<svg viewBox="0 0 200 150" class="w-full h-full max-w-[200px]" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="52" y="14" width="96" height="122" rx="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/><text x="64" y="38" fill="#0F172A" font-family="Inter, sans-serif" font-weight="800" font-size="14">ZK</text><text x="84" y="38" fill="#16A34A" font-family="Inter, sans-serif" font-weight="800" font-size="14">Teco</text><circle cx="100" cy="82" r="24" fill="none" stroke="#16A34A" stroke-width="3" stroke-dasharray="10 4"/><circle cx="100" cy="82" r="12" fill="#0F172A"/><text x="84" y="122" fill="#0F172A" font-family="Inter, sans-serif" font-weight="700" font-size="13">Bio4</text></svg>`
+      },
+      {
+        id: 8,
+        name: "Bảng LED hiển thị \"Mã Hàng Đang Sản Xuất\"",
+        category: "tu-dong-hoa",
+        categoryLabel: "Thiết bị tự động hóa",
+        imagePath: "./images/sp8.png",
+        fallbackImg: "./images/sp8.jpg",
+        shortDesc: "Bảng ma trận LED độ sáng cao, đi kèm bộ nguồn và cáp kết nối USB/RS485 cho dây chuyền nhà máy.",
+        specs: [
+          "Mặt LED ma trận độ sáng cao, dễ quan sát từ xa trong xưởng sản xuất",
+          "Khung vỏ thép sơn tĩnh điện màu đen có tai treo chuẩn công nghiệp",
+          "Đi kèm bộ nguồn adapter và cáp kết nối dài USB / RS485",
+          "Cập nhật mã hàng nhanh chóng từ máy tính hoặc phần mềm MES/ERP"
+        ],
+        svgFallback: `<svg viewBox="0 0 200 150" class="w-full h-full max-w-[200px]" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="42" width="168" height="66" rx="4" fill="#0F172A" stroke="#334155" stroke-width="2"/><rect x="24" y="50" width="96" height="50" rx="2" fill="#1E293B"/><path d="M28 60H116M28 70H116M28 80H116M28 90H116" stroke="#334155" stroke-width="1"/><circle cx="38" cy="70" r="2" fill="#DC2626"/><circle cx="46" cy="70" r="2" fill="#DC2626"/><circle cx="54" cy="70" r="2" fill="#DC2626"/><circle cx="38" cy="80" r="2" fill="#DC2626"/><circle cx="54" cy="80" r="2" fill="#DC2626"/><text x="128" y="68" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="700" font-size="8">MÃ HÀNG</text><text x="134" y="80" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="700" font-size="8">ĐANG</text><text x="126" y="92" fill="#F8FAFC" font-family="Inter, sans-serif" font-weight="700" font-size="8">SẢN XUẤT</text><rect x="10" y="48" width="6" height="12" fill="#475569"/><rect x="184" y="48" width="6" height="12" fill="#475569"/></svg>`
+      },
+      {
+        id: 9,
+        name: "Bộ điều khiển thông minh tích hợp WiFi & Núm chỉnh",
+        category: "mach-dieu-khien",
+        categoryLabel: "Mạch & Bộ điều khiển",
+        imagePath: "./images/sp9.png",
+        fallbackImg: "./images/sp9.jpg",
+        shortDesc: "Tích hợp ăng-ten PCB không dây, khe thẻ nhớ/USB, chiết áp chỉnh trực tiếp trên thiết bị.",
+        specs: [
+          "Kết nối không dây WiFi qua ăng-ten PCB tích hợp sẵn trên bo mạch",
+          "Núm vặn chiết áp mặt trước cho phép chỉnh thông số/tốc độ trực tiếp",
+          "Trang bị khe cắm thẻ nhớ/USB lưu trữ dữ liệu và cấu hình nhanh",
+          "Vỏ nhựa trắng có khe tản nhiệt đối lưu và cầu đấu xanh chắc chắn"
+        ],
+        svgFallback: `<svg viewBox="0 0 200 150" class="w-full h-full max-w-[200px]" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="28" y="34" width="144" height="68" rx="6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/><rect x="122" y="42" width="32" height="12" fill="#475569"/><rect x="122" y="80" width="32" height="12" fill="#475569"/><rect x="38" y="102" width="124" height="14" rx="2" fill="#0F172A"/><rect x="46" y="104" width="22" height="10" fill="#16A34A"/><rect x="86" y="102" width="14" height="28" rx="3" fill="#1E293B"/><circle cx="93" cy="126" r="4" fill="#3B82C4"/><rect x="116" y="104" width="18" height="9" fill="#CBD5E1"/><path d="M140 109H144V105H148V109H152V105" stroke="#EAB308" stroke-width="1.5"/></svg>`
+      }
     ];
 
+    const productGrid = document.getElementById('product-grid');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const modal = document.getElementById('product-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalCloseBottom = document.getElementById('modal-close-bottom');
+    const modalQuoteBtn = document.getElementById('modal-quote-btn');
+    const quoteForm = document.getElementById('quote-form');
+    const customerMessageInput = document.getElementById('customer-message');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let activeModalProductName = '';
+
     function handleImgError(imgEl, fallbackSrc) {
-      if (!imgEl.dataset.triedFallback) {
+      if (!imgEl.dataset.triedFallback && fallbackSrc) {
         imgEl.dataset.triedFallback = '1';
         imgEl.src = fallbackSrc;
       } else {
@@ -279,92 +488,70 @@
       }
     }
 
-    function getSvgPlaceholder(id) {
-      const colors = ['#1E5AA8', '#334155', '#0F766E', '#475569', '#1D4ED8', '#0284C7', '#15803D', '#0F172A', '#3B82F6'];
-      const c = colors[(id - 1) % colors.length];
-      return `
-        <svg viewBox="0 0 120 80" class="w-32 h-24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="10" width="100" height="60" rx="8" fill="${c}" fill-opacity="0.12" stroke="${c}" stroke-width="2.5"/>
-          <rect x="26" y="24" width="68" height="32" rx="4" fill="${c}" fill-opacity="0.2"/>
-          <circle cx="38" cy="40" r="4" fill="${c}"/>
-          <rect x="48" y="34" width="34" height="4" rx="2" fill="${c}"/>
-          <rect x="48" y="42" width="24" height="4" rx="2" fill="${c}" fill-opacity="0.6"/>
-        </svg>`;
-    }
-
-    function renderProducts(filter = 'all') {
-      const grid = document.getElementById('product-grid');
-      const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
-      grid.innerHTML = list.map(p => `
-        <div class="product-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-          <div onclick="openModal(${p.id})" class="cursor-pointer bg-slate-50 h-48 flex items-center justify-center p-4 overflow-hidden border-b border-slate-100">
-            <img src="${p.img}" alt="${p.name}" class="product-img-wrap max-h-full max-w-full object-contain"
-                 onerror="handleImgError(this, '${p.fallbackImg}')" />
-            <div style="display:none" class="product-img-wrap items-center justify-center">${getSvgPlaceholder(p.id)}</div>
+    function renderProducts(category = 'all') {
+      const filtered = category === 'all' ? productsData : productsData.filter(p => p.category === category);
+      productGrid.innerHTML = filtered.map(product => `
+        <article class="product-card bg-white rounded-2xl border border-slate-200/80 overflow-hidden flex flex-col">
+          <div class="relative bg-slate-50 h-56 flex items-center justify-center p-6 border-b border-slate-100">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/90 border border-slate-200 text-[11px] font-bold text-brand-blue shadow-sm">${product.categoryLabel}</span>
+            <img src="${product.imagePath}" alt="${product.name}" class="w-full h-full object-contain drop-shadow-sm" onerror="handleImgError(this, '${product.fallbackImg}')">
+            <div style="display:none" class="w-full h-full items-center justify-center">${product.svgFallback}</div>
           </div>
-          <div class="p-5 flex-1 flex flex-col">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-blue mb-1">${p.catLabel}</span>
-            <h3 onclick="openModal(${p.id})" class="cursor-pointer font-bold text-slate-900 text-base mb-2 hover:text-brand-blue transition">${p.name}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed flex-1 mb-4">${p.desc}</p>
-            <div class="flex gap-2">
-              <button onclick="requestQuote('${p.name.replace(/'/g, "\\'")}')" class="flex-1 bg-brand-blue hover:bg-brand-dark text-white text-xs font-bold py-2.5 rounded-lg transition">Báo giá ngay</button>
-              <button onclick="openModal(${p.id})" class="px-3.5 py-2.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">Chi tiết</button>
-            </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h3 class="text-lg font-bold text-brand-dark mb-2 leading-snug">${product.name}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-1">${product.shortDesc}</p>
+            <button onclick="openProductModal(${product.id})" class="w-full py-2.5 px-4 rounded-xl bg-slate-50 hover:bg-brand-blue text-brand-blue hover:text-white border border-brand-blue/25 hover:border-brand-blue font-semibold text-sm transition-all">Chi tiết / Báo giá</button>
           </div>
-        </div>
+        </article>
       `).join('');
     }
 
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    function openProductModal(productId) {
+      const product = productsData.find(p => p.id === productId);
+      if (!product) return;
+      activeModalProductName = product.name;
+      document.getElementById('modal-category-badge').textContent = product.categoryLabel;
+      document.getElementById('modal-title').textContent = product.name;
+      document.getElementById('modal-desc').textContent = product.shortDesc;
+      document.getElementById('modal-image-container').innerHTML = `
+        <img src="${product.imagePath}" alt="${product.name}" class="max-h-full max-w-full object-contain drop-shadow-md" onerror="handleImgError(this, '${product.fallbackImg}')">
+        <div style="display:none" class="w-full h-full items-center justify-center">${product.svgFallback}</div>
+      `;
+      document.getElementById('modal-specs').innerHTML = product.specs.map(s => `<li class="flex items-start gap-2"><span class="text-brand-blue font-bold">✓</span><span>${s}</span></li>`).join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    tabButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.className = 'filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
-        });
-        btn.className = 'filter-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-brand-blue text-white transition';
-        renderProducts(btn.dataset.cat);
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.category);
       });
     });
 
-    function openModal(id) {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById('modal-title').textContent = p.name;
-      document.getElementById('modal-cat').textContent = p.catLabel;
-      document.getElementById('modal-desc').textContent = p.desc;
-      document.getElementById('modal-img').innerHTML = `
-        <img src="${p.img}" alt="${p.name}" class="max-h-full max-w-full object-contain"
-             onerror="handleImgError(this, '${p.fallbackImg}')" />
-        <div style="display:none">${getSvgPlaceholder(p.id)}</div>`;
-      document.getElementById('modal-quote-btn').onclick = () => { closeModal(); requestQuote(p.name); };
-      const m = document.getElementById('product-modal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
+    closeModalBtn.addEventListener('click', closeProductModal);
+    modalCloseBottom.addEventListener('click', closeProductModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeProductModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProductModal(); });
 
-    function closeModal() {
-      const m = document.getElementById('product-modal');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function requestQuote(productName) {
-      document.getElementById('q-product').value = productName;
-      document.getElementById('lien-he').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('q-name').focus();
-    }
-
-    document.getElementById('quote-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const name = document.getElementById('q-name').value.trim();
-      const phone = document.getElementById('q-phone').value.trim();
-      const prod = document.getElementById('q-product').value.trim();
-      const note = document.getElementById('q-note').value.trim();
-      const subject = encodeURIComponent(`[Báo giá] ${prod || 'Thiết bị công nghiệp'} - ${name}`);
-      const body = encodeURIComponent(`Kính gửi Nguyên Thành HVAC,\n\nKhách hàng: ${name}\nSố điện thoại: ${phone}\nSản phẩm quan tâm: ${prod}\nNội dung: ${note}\n`);
+    modalQuoteBtn.addEventListener('click', () => {
+      closeProductModal();
+      customerMessageInput.value = `Tôi muốn nhận báo giá và tư vấn kỹ thuật cho sản phẩm: ${activeModalProductName}\nSố lượng dự kiến: `; document.getElementById('lien-he').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => customerMessageInput.focus(), 600); });  quoteForm.addEventListener('submit', e => { e.preventDefault(); const name = document.getElementById('customer-name').value.trim(); const phone = document.getElementById('customer-phone').value.trim(); const email = document.getElementById('customer-email').value.trim(); const msg = customerMessageInput.value.trim(); const subject = encodeURIComponent(`[Báo giá] ${name} - ${phone}`); const body = encodeURIComponent(`Họ tên: ${name}\nSĐT: ${phone}\nEmail:${email}\nNội dung:\n${msg}`);
       window.location.href = `mailto:nguyenthanhcompany2023@gmail.com?subject=${subject}&body=${body}`;
     });
 
-    renderProducts();
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    renderProducts('all');
   </script>
 </body>
 </html>
